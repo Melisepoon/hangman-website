@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hangman Time!</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <h1>Hangman Time!</h1>
+
+      <div class="hangman" id="hangman"></div>
+
+      <div class="scene">
+        <div class="card" id="card">
+          <div class="card-face card-front">
+            <span class="card-index" id="frontIndex"></span>
+            <p id="frontText"></p>
+            <div class="options-list" id="optionsList"></div>
+          </div>
+          <div class="card-face card-back">
+            <span class="card-index" id="backIndex"></span>
+            <p id="backText"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="prevBtn">&larr; Prev</button>
+        <span id="counter"></span>
+        <button id="nextBtn">Next &rarr;</button>
+      </div>
+    </div>
+
+    <div class="scary-overlay" id="scaryOverlay">
+      <div class="scary-box">
+        <div class="scary-text">WRONG.</div>
+        <p class="scary-sub">A letter has been taken from you...</p>
+        <button id="scaryCloseBtn">Continue</button>
+      </div>
+    </div>
+
+    <div class="final-overlay" id="finalOverlay">
+      <div class="final-box">
+        <div class="final-text">Last Chance</div>
+        <p class="final-sub">
+          You didn't reveal every letter. Know the phrase anyway?
+        </p>
+        <input
+          type="text"
+          id="finalInput"
+          placeholder="Type the full phrase..."
+          autocomplete="off"
+        />
+        <p class="final-feedback" id="finalFeedback"></p>
+        <div class="final-actions">
+          <button id="finalSubmitBtn">Submit</button>
+          <button id="finalSkipBtn">Give up</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="final-overlay" id="bonusOverlay">
+      <div class="final-box bonus-box">
+        <div class="card-index">One last thing...</div>
+        <p class="bonus-question" id="bonusQuestion">
+          Since you figured it out... will you be my boyfriend?
+        </p>
+        <div class="final-actions bonus-actions">
+          <button id="bonusOptionA">Yes</button>
+          <button id="bonusOptionB">Of course!</button>
+        </div>
+        <p class="final-feedback" id="bonusFeedback"></p>
+      </div>
+    </div>
+
+    <div class="password-overlay" id="passwordOverlay">
+      <div class="password-box">
+        <div class="password-title">What is the lucky charm?</div>
+        <p class="password-hint">hint: its a white bear</p>
+        <input
+          type="text"
+          id="passwordInput"
+          placeholder="Type your answer..."
+          autocomplete="off"
+        />
+        <p class="password-feedback" id="passwordFeedback"></p>
+        <button id="passwordSubmitBtn">Enter</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

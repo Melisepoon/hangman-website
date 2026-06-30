@@ -1,0 +1,494 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f7ece2, #e8d2c4);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #222;
+}
+
+.app {
+  text-align: center;
+  padding: 24px;
+}
+
+h1 {
+  color: #222;
+  margin-bottom: 24px;
+  font-size: 28px;
+}
+
+.hangman {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 24px;
+}
+
+.hangman .slot {
+  width: 28px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 700;
+  color: #6b3f4d;
+  border-bottom: 3px solid rgba(34, 34, 34, 0.4);
+}
+
+.hangman .slot.revealed {
+  border-bottom-color: #f8a5c2;
+  animation: pop 0.4s ease;
+}
+
+.hangman .space {
+  width: 14px;
+}
+
+.scene {
+  width: 320px;
+  height: 320px;
+  margin: 0 auto;
+  perspective: 1000px;
+}
+
+.card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+.card.flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  padding: 24px;
+  backface-visibility: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.card-front {
+  background: #fde6ec;
+}
+
+.card-back {
+  background: #fbdce4;
+  transform: rotateY(180deg);
+}
+
+.card-index {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #888;
+  margin-bottom: 12px;
+}
+
+.card-face p {
+  font-size: 20px;
+  margin: 0 0 16px;
+  line-height: 1.4;
+}
+
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.option-btn {
+  background: #fff;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 14px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.option-btn:hover {
+  background: #fff5f7;
+}
+
+.option-btn:active {
+  transform: scale(0.95);
+}
+
+.option-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.option-btn.wrong {
+  background: #e07a7a;
+  color: #fff;
+  opacity: 1;
+  animation: shudder 0.4s ease;
+}
+
+.scene.shake {
+  animation: cardShake 0.4s ease;
+}
+
+@keyframes shudder {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes cardShake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-8px);
+  }
+  40% {
+    transform: translateX(8px);
+  }
+  60% {
+    transform: translateX(-6px);
+  }
+  80% {
+    transform: translateX(6px);
+  }
+}
+
+.option-btn.selected {
+  background: #f8a5c2;
+  color: #fff;
+  box-shadow: 0 0 0 3px rgba(248, 165, 194, 0.4);
+  animation: pop 0.3s ease;
+  opacity: 1;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.controls {
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+button {
+  border: none;
+  background: #fff;
+  color: #444;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+#counter {
+  color: #fff;
+  font-weight: 600;
+  min-width: 50px;
+}
+
+.scary-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  opacity: 0;
+  pointer-events: none;
+  transition: background 0.15s ease, opacity 0.15s ease;
+}
+
+.scary-overlay.show {
+  background: rgba(0, 0, 0, 0.85);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.scary-box {
+  text-align: center;
+  transform: scale(0.7);
+  transition: transform 0.2s ease;
+}
+
+.scary-overlay.show .scary-box {
+  transform: scale(1);
+  animation: scaryFlicker 0.25s steps(2, end) 2;
+}
+
+.scary-text {
+  font-size: 64px;
+  font-weight: 800;
+  color: #ff1a1a;
+  text-shadow: 0 0 12px #ff0000, 0 0 30px #800000;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+
+.scary-sub {
+  color: #eee;
+  font-size: 15px;
+  margin-bottom: 20px;
+  letter-spacing: 0.03em;
+}
+
+#scaryCloseBtn {
+  background: #ff1a1a;
+  color: #fff;
+  box-shadow: 0 0 20px rgba(255, 0, 0, 0.6);
+}
+
+#scaryCloseBtn:hover {
+  background: #cc0000;
+}
+
+@keyframes scaryFlicker {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.final-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 60;
+  opacity: 0;
+  pointer-events: none;
+  transition: background 0.2s ease, opacity 0.2s ease;
+}
+
+.final-overlay.show {
+  background: rgba(20, 10, 15, 0.85);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.final-box {
+  text-align: center;
+  background: #fff8f5;
+  border-radius: 18px;
+  padding: 32px 28px;
+  width: 320px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  transform: scale(0.85);
+  transition: transform 0.2s ease;
+}
+
+.final-overlay.show .final-box {
+  transform: scale(1);
+}
+
+.final-text {
+  font-size: 26px;
+  font-weight: 800;
+  color: #b5497a;
+  margin-bottom: 10px;
+  letter-spacing: 0.03em;
+}
+
+.final-sub {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 18px;
+  line-height: 1.4;
+}
+
+#finalInput {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 2px solid #f3c9d8;
+  font-size: 15px;
+  text-align: center;
+  outline: none;
+}
+
+#finalInput:focus {
+  border-color: #f8a5c2;
+}
+
+.final-feedback {
+  min-height: 18px;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 10px 0 0;
+}
+
+.final-feedback.wrong {
+  color: #d6336c;
+}
+
+.final-feedback.correct {
+  color: #2f9e44;
+}
+
+.final-actions {
+  margin-top: 16px;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+#finalSkipBtn {
+  background: #eee;
+  color: #555;
+}
+
+.bonus-box .card-index {
+  color: #b5497a;
+  margin-bottom: 10px;
+}
+
+.bonus-question {
+  font-size: 18px;
+  color: #333;
+  margin: 0 0 18px;
+  line-height: 1.4;
+}
+
+.bonus-actions button {
+  background: #f8a5c2;
+  color: #fff;
+}
+
+.bonus-actions button:hover {
+  background: #f48aae;
+}
+
+#bonusFeedback {
+  margin-top: 14px;
+}
+
+#bonusFeedback.correct {
+  color: #d6336c;
+}
+
+.hint {
+  margin-top: 18px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 13px;
+}
+
+.password-overlay {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #f7ece2, #e8d2c4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.password-overlay.hidden {
+  display: none;
+}
+
+.password-box {
+  text-align: center;
+  background: #fff8f5;
+  border-radius: 18px;
+  padding: 36px 32px;
+  width: 320px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+}
+
+.password-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #b5497a;
+  margin-bottom: 8px;
+  letter-spacing: 0.02em;
+}
+
+.password-hint {
+  font-size: 13px;
+  color: #aaa;
+  margin: 0 0 18px;
+  font-style: italic;
+}
+
+.password-box input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 2px solid #f3c9d8;
+  font-size: 15px;
+  text-align: center;
+  outline: none;
+  margin-bottom: 10px;
+}
+
+.password-box input:focus {
+  border-color: #f8a5c2;
+}
+
+.password-feedback {
+  min-height: 18px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #d6336c;
+  margin: 0 0 12px;
+}
+
+#passwordSubmitBtn {
+  background: #f8a5c2;
+  color: #fff;
+}
